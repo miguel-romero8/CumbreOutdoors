@@ -1,0 +1,61 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f4f7f6;
+}
+
+.header-panel {
+    -fx-background-color: #1e3a2f;
+    -fx-padding: 15 20 15 20;
+}
+
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #c8ded5;
+    -fx-font-size: 12px;
+}
+
+.card-panel {
+    -fx-background-color: white;
+    -fx-border-color: #d5e0db;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 15;
+}
+
+.btn-primary {
+    -fx-background-color: #2e6b4e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #24573e;
+}
+
+.btn-danger {
+    -fx-background-color: #b83b3b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.btn-secondary {
+    -fx-background-color: #4a635a;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.total-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a2f;
+}

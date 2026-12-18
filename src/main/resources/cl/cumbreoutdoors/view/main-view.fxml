@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.cumbreoutdoors.controller.MainController"
+            stylesheets="@styles.css"
+            prefWidth="950" prefHeight="620">
+
+    <!-- ENCABEZADO -->
+    <top>
+        <VBox styleClass="header-panel" spacing="2">
+            <Label text="CumbreOutdoors" styleClass="header-title"/>
+            <Label text="Sistema de Gestión de Arriendos de Equipos de Montaña (Variantes R4 e I1)" styleClass="header-subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- FORMULARIO -->
+            <VBox styleClass="card-panel" spacing="10">
+                <Label text="Datos del Arriendo" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+                <GridPane hgap="12" vgap="8">
+                    <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="Ej: EQ-001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="cbTipo" prefWidth="170" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <Label text="Marca:" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                    <TextField fx:id="txtMarca" promptText="Ej: The North Face" GridPane.rowIndex="0" GridPane.columnIndex="5"/>
+
+                    <Label text="Días:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtDias" promptText="Ej: 3" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Garantía ($):" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtGarantia" promptText="Ej: 20000" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <Label text="Estado:" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+                    <ComboBox fx:id="cbEstado" prefWidth="170" GridPane.rowIndex="1" GridPane.columnIndex="5"/>
+
+                    <Label text="Excursionista:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbExcursionista" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.columnSpan="2"/>
+
+                    <!-- CAMPOS ESPECÍFICOS -->
+                    <Label fx:id="lblEsp1" text="Capacidad Personas:" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    <TextField fx:id="txtEsp1" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+
+                    <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="5">
+                        <ComboBox fx:id="cbResistencia" prefWidth="140"/>
+                        <CheckBox fx:id="chkCubreMochila" text="Cubre mochila" visible="false" managed="false"/>
+                    </HBox>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button text="Guardar / Registrar" onAction="#onGuardar" styleClass="btn-primary"/>
+                    <Button text="Actualizar Seleccionado" onAction="#onActualizar" styleClass="btn-secondary"/>
+                    <Button text="Eliminar Seleccionado" onAction="#onEliminar" styleClass="btn-danger"/>
+                    <Button text="Limpiar" onAction="#onLimpiar"/>
+                    <Button text="Ordenar por Valor (Desc)" onAction="#onOrdenarDesc"/>
+                </HBox>
+            </VBox>
+
+            <!-- TABLA -->
+            <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="130"/>
+                    <TableColumn fx:id="colExcursionista" text="Excursionista" prefWidth="180"/>
+                    <TableColumn fx:id="colDias" text="Días" prefWidth="60"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colValor" text="Valor Arriendo" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <!-- PIE: RESUMEN Y MENSAJES -->
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="card-panel">
+                <Label fx:id="lblMensaje" text="Listo." HBox.hgrow="ALWAYS"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblDescuento" text="" style="-fx-text-fill: #2e6b4e; -fx-font-weight: bold;"/>
+                <Label fx:id="lblTotal" text="Total: $0" styleClass="total-label"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
